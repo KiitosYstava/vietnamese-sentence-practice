@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Vietnamese sentence practice</title>
+<meta name="claude:search" content="A spaced-repetition flashcard app for learning Vietnamese through full sentences, similar to Anki. You read, listen to and rebuild sentences, grade yourself, and cards return on a schedule. It covers the 1,000 most common words, with word-by-word glosses, audio, your own sentences and progress. Styled as a blue enamel Hanoi street sign on an ochre wall.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Vietnamese">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#f2b63c,#2b1d06);--ink:light-dark(#1f1503,#fbeccb);--soft:light-dark(#573f0e,#d3b985);--plate:light-dark(#123b8f,#164aa8);--sheet:light-dark(#fff,#3a290d);--line:light-dark(#1f150333,#fbeccb33);--red:light-dark(#b3101f,#ff8a80);--fill:light-dark(#1f1503,#fbeccb);--onfill:light-dark(#fff,#2b1d06);--empty:light-dark(#d99a1f,#513a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:900px;margin:auto;padding-inline:max(16px,3vw)}
+header{padding-top:18px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+h1{font-size:19px;line-height:1.2;margin:0;font-weight:800}
+h2{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:8px 0 12px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:32px 0 10px}
+p{max-width:65ch;margin:0 0 12px}
+nav{display:flex;gap:2px;margin-inline:-10px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;background:none;cursor:pointer;padding:6px 12px;border-radius:8px;font-weight:500}
+button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+nav button{padding-inline:10px}
+nav button[aria-current=page]{font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+main{padding-block:14px 56px}
+.solid{background:var(--fill);color:var(--onfill);font-weight:700;padding-inline:22px}
+.solid:hover{background:color-mix(in srgb,var(--fill) 85%,var(--wall))}
+.line{box-shadow:inset 0 0 0 2px var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top{justify-content:space-between;margin-bottom:10px;font-size:15px}
+.top b{font-size:18px;font-variant-numeric:tabular-nums}.top span+span{margin-left:14px}
+.plate{background:var(--plate);color:#fff;border-radius:16px;padding:9px;box-shadow:0 2px 0 #0004,0 14px 24px -12px #0007}
+.in{border:3px solid #fff;border-radius:9px;min-height:clamp(230px,36vh,330px);padding:16px clamp(16px,4vw,40px) 22px;display:flex;flex-direction:column;text-align:center;position:relative}
+.in::before,.in::after{content:"";position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8792a8 70%)}
+.in::before{left:5px}.in::after{right:5px}
+.ask{font-size:15px;margin:0 auto;opacity:.92}
+.mid{margin:auto;padding:12px 0;width:100%}
+.big{font-size:clamp(27px,5.4vw,46px);font-weight:800;line-height:1.22;text-wrap:balance;margin:0}
+.ans{font-size:clamp(18px,2.8vw,23px);font-weight:500;margin:14px auto 0;padding-top:14px;border-top:2px solid #ffffff59;max-width:none}
+.plate button{color:#fff}.plate button:hover{background:#ffffff26}.plate :focus-visible{outline-color:#fff}
+.say{display:flex;justify-content:center;gap:6px}
+.say button{border:2px solid #ffffff8c;padding:4px 16px}
+.gloss{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 4px}
+.gloss button{background:var(--sheet);text-align:left;padding:8px 12px;flex:0 1 auto;max-width:210px;line-height:1.3}
+.gloss b{display:block;font-size:17px}.gloss small{font-size:13px;color:var(--soft);font-weight:400}
+.gloss .new b{color:var(--red)}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.grade button{min-height:60px;padding:6px 4px;line-height:1.25;box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+.grade small{display:block;font-weight:400;font-size:13px}
+.grade .pick{background:var(--fill);color:var(--onfill)}
+.wide{width:100%;margin-top:14px;min-height:60px;font-size:18px}
+.foot{justify-content:space-between;margin-top:10px;font-size:15px}
+.slot{min-height:58px;border-bottom:3px solid #fff;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:6px;margin-top:16px}
+.plate .slot button{background:#fff;color:#123b8f;font-weight:700}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.tiles button{background:var(--sheet);font-size:18px;font-weight:700}.tiles button:disabled{opacity:.25}
+.typed{width:100%;margin-top:18px;padding:12px;border-radius:8px;border:0;background:#fff;color:#111;font-size:20px;text-align:center}
+.verdict{font-weight:700;margin:14px 0 0;font-size:17px}.verdict s{color:var(--red);text-decoration-thickness:2px}
+.sheet{background:var(--sheet);border-radius:12px;padding:4px 16px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}.item b{font-size:17px}.item small,.note{color:var(--soft);font-size:14px}
+.item .acts{display:flex;flex-wrap:wrap;justify-content:flex-end}.item .acts button{font-size:14px;padding-inline:8px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.in::before,.in::after{display:none}.item{grid-template-columns:auto minmax(0,1fr)}.item .acts{grid-column:2;justify-content:flex-start;margin-left:-8px}.top span+span{margin-left:8px}.gloss button{max-width:48%}}
+.play{width:44px;padding:0;display:grid;place-items:center}.play svg{width:22px;fill:currentColor}
+input:not([type]),input[type=search],input[type=number],select,textarea{min-height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--sheet);padding:8px 12px;font-size:16px;max-width:100%}
+textarea{width:100%;min-height:110px;display:block;margin:6px 0 10px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--plate)}input[type=range]{accent-color:var(--plate)}
+.filters{margin-bottom:14px}.filters [type=search]{flex:1 1 220px}
+details.word{border-bottom:1px solid var(--line)}details.word:last-child{border:0}
+details.word summary{padding:11px 0;cursor:pointer;display:grid;grid-template-columns:44px minmax(90px,1fr) minmax(0,2fr) auto;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+.word .n{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px}.word b{font-size:17px}.word .ex{padding:0 0 8px}
+.map{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;margin:16px 0 8px}
+.map i{aspect-ratio:1;background:var(--empty);border-radius:1px}.map i.on{background:var(--plate)}
+@media(max-width:600px){.map{grid-template-columns:repeat(40,1fr);gap:1px}}
+.nums{display:flex;flex-wrap:wrap;gap:6px 36px;margin:0}.nums div{display:flex;flex-direction:column-reverse}.nums dd{margin:0;font-size:34px;font-weight:800;line-height:1.15}.nums dt{font-size:15px}
+.bars{display:grid;gap:6px}.bars div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}.bars span{display:flex;align-items:center;gap:8px}.bars i{height:20px;background:var(--plate);border-radius:3px;min-width:2px}
+.set{display:grid;gap:4px}.set label{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;min-height:54px;border-bottom:1px solid var(--line);padding:6px 0}.set label:last-child{border:0}
+.note{margin:10px 0}
+</style></head><body>
+<header><h1>Vietnamese sentence practice</h1><nav id="nav" aria-label="Sections"></nav></header>
+<main id="main"><p>Loading your cards…</p></main>
+<script src="deck.js"></script>
+<script src="audio/index.js"></script>
+<script src="app.js"></script>
+<script>if(location.protocol!=='file:'&&!window.claude&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
