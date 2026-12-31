@@ -25,6 +25,7 @@ button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 nav button{padding-inline:10px}
 nav button[aria-current=page]{font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.reader{color:inherit;font-weight:700;padding:10px 0;text-underline-offset:4px}
 main{padding-block:14px 56px}
 .solid{background:var(--fill);color:var(--onfill);font-weight:700;padding-inline:22px}
 .solid:hover{background:color-mix(in srgb,var(--fill) 85%,var(--wall))}
@@ -81,7 +82,7 @@ summary::-webkit-details-marker{display:none}
 .set{display:grid;gap:4px}.set label{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;min-height:54px;border-bottom:1px solid var(--line);padding:6px 0}.set label:last-child{border:0}
 .note{margin:10px 0}
 </style></head><body>
-<header><h1>Vietnamese sentence practice</h1><nav id="nav" aria-label="Sections"></nav></header>
+<header><h1>Vietnamese sentence practice</h1><nav id="nav" aria-label="Sections"></nav><a class="reader" href="reader/">Wikipedia reader</a></header>
 <main id="main"><p>Loading your cards…</p></main>
 <script src="deck.js"></script>
 <script src="audio/index.js"></script>
